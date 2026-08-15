@@ -1,0 +1,158 @@
+🔒 SecureDelete
+
+<p align="center">
+  <strong>Effacement sécurisé de fichiers — script Python cross-plateforme</strong><br>
+  Windows • Linux • macOS — backend natif ou fallback Python
+</p>
+
+<div align="center">
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)]()
+[![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square&logo=open-source-initiative&logoColor=white)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6e7781?style=flat-square&logo=windows-terminal&logoColor=white)]()
+
+</div>
+
+---
+
+## 🚀 Présentation
+
+`SecureDelete` est un utilitaire pédagogique, léger et portable pour démontrer des techniques d'effacement sécurisé de fichiers.
+
+Il propose un appel à des backends natifs quand disponibles (`sdelete` sur Windows, `shred` sur Linux) et un fallback Python qui réalise plusieurs passes d'écrasement, renommage puis suppression.
+
+Principales fonctionnalités :
+
+- Détection automatique du système d'exploitation et utilisation d'un backend natif si disponible
+- Fallback Python : passes 00/FF puis passe finale aléatoire, flush/fsync, renommage et suppression
+- CLI moderne : `--passes`, `--yes`, `-v/--verbose`, `--log`, `--progress`
+- Protection : refuse les répertoires et les liens symboliques
+- Confirmation interactive par défaut et seuil de sécurité configurable
+
+---
+
+## 📑 Table des matières
+
+- [Fonctionnalités](#-fonctionnalit%C3%A9s)
+- [Quick Start](#-quick-start)
+- [Usage (CLI)](#-usage-cli)
+- [Comportement interne](#-comportement-interne)
+- [Limitations & Sécurité](#-limitations--s%C3%A9curit%C3%A9)
+- [Tests & qualité](#-tests--qualit%C3%A9)
+- [Contribuer](#-contribuer)
+- [Licence](#-licence)
+
+---
+
+## ✨ Fonctionnalités
+
+- CLI simple et explicite
+- Backend natif : `sdelete` (Windows) / `shred` (Linux) quand disponibles
+- Fallback Python : multi-pass overwrite (00/FF + aléatoire), os.fsync, renommage aléatoire puis suppression
+- Barres de progression facultatives via `tqdm`
+- Confirmation interactive (`DELETE`) avec `--yes` pour bypass
+- Seuil de sécurité (`--safety-threshold`) demandant confirmation pour gros fichiers
+
+---
+
+## ⚡ Quick Start
+
+### Prérequis
+
+- Python 3.8+
+- (Optionnel) `sdelete` sur Windows ou `shred` sur Linux si vous voulez utiliser le backend natif
+- (Optionnel) `tqdm` pour afficher la barre de progression
+
+### Installation rapide
+
+```bash
+git clone <votre-repo>
+cd secure-delete
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
+pip install -U pip
+pip install -r requirements-dev.txt
+```
+
+---
+
+## 🛠 Usage (CLI)
+
+```bash
+python secure_delete.py <chemin/vers/fichier>             # suppression (défaut : 3 passes)
+python secure_delete.py <fichier> --passes 5              # définir nombre de passes
+python secure_delete.py <fichier> --yes                   # sans confirmation interactive
+python secure_delete.py <fichier> --progress              # montrer barre de progression (tqdm requis)
+python secure_delete.py <fichier> --log secure-delete.log  # écrire les logs dans un fichier
+```
+
+Options principales :
+
+- `--passes N` : nombre d'écrasements (N≥1). Le script effectue N−1 passes alternant 0x00/0xFF puis une passe finale aléatoire.
+- `--yes` : bypass de la confirmation interactive (évite la saisie `DELETE`).
+- `-v / --verbose` : augmenter la verbosité (`-vv` pour debug).
+- `--progress` : affiche une barre de progression par passe si `tqdm` est installé.
+- `--safety-threshold N` : taille en MiB au‑delà de laquelle `--yes` est exigé (par défaut 100).
+
+---
+
+## 🔍 Comportement interne
+
+- Si `sdelete`/`shred` est présent dans le `PATH`, le script l'appelle via `subprocess` (préféré).
+- Sinon, fallback : ouverture en `r+b`, plusieurs passes d'écrasement avec `os.fsync`, renommage aléatoire du fichier puis suppression.
+- Refuse d'opérer sur des liens symboliques (`ValueError`) et sur des répertoires.
+- Gère les erreurs communes (permissions, fichier introuvable) et renvoie des codes d'erreur explicites.
+
+---
+
+## ⚠️ Limitations & Sécurité
+
+- Sur SSD, APFS, F2FS et autres systèmes COW/snapshots, l'écrasement logique peut ne pas supprimer physiquement les données. Pour ces supports, privilégiez le chiffrement de volume (BitLocker/LUKS/FileVault) ou les outils d'effacement matériel.
+- Les sauvegardes, snapshots ou services cloud peuvent garder des copies. Pensez à gérer les sauvegardes et clés de chiffrement.
+- La garantie absolue d'effacement physique ne vient qu'avec destruction matérielle ou outils fournis par le fabricant.
+
+---
+
+## ✅ Tests & qualité
+
+Les tests unitaires couvrent le fallback Python, le comportement sur répertoires/symlinks et la vérification du seuil de sécurité.
+
+Exécuter les tests :
+
+```bash
+pytest -q
+```
+
+Vérifier le style :
+
+```bash
+black --check .
+ruff check .
+```
+
+---
+
+## 🤝 Contribuer
+
+Voir `CONTRIBUTING.md` pour les instructions complètes. En bref : fork → branch → PR avec tests et checks.
+
+---
+
+## 📄 Licence
+
+MIT — voir le fichier `LICENSE`.
+
+---
+
+## 📚 Ressources
+
+- SDelete (Sysinternals) : https://learn.microsoft.com/en-us/sysinternals/downloads/sdelete
+
+---
+
+<p align="center">
+  <b>Fait avec ❤️ — utilisez avec précaution et testez sur des données non critiques</b>
+</p>
