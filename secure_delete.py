@@ -5,10 +5,12 @@ Usage examples:
   python secure_delete.py document.pdf
   python secure_delete.py document.pdf --passes 5 --yes
 """
+
 import argparse
 import os
 import platform
 import secrets
+
 try:
     from tqdm import tqdm
 except Exception:
@@ -57,7 +59,9 @@ def python_overwrite(path, passes, progress=False):
             f.seek(0)
             remaining = size
             if progress and tqdm:
-                bar = tqdm(total=size, unit="B", unit_scale=True, desc=f"pass {i+1}/{passes}")
+                bar = tqdm(
+                    total=size, unit="B", unit_scale=True, desc=f"pass {i+1}/{passes}"
+                )
             else:
                 bar = None
 
@@ -76,7 +80,12 @@ def python_overwrite(path, passes, progress=False):
         f.seek(0)
         remaining = size
         if progress and tqdm:
-            bar = tqdm(total=size, unit="B", unit_scale=True, desc=f"pass {passes}/{passes} (random)")
+            bar = tqdm(
+                total=size,
+                unit="B",
+                unit_scale=True,
+                desc=f"pass {passes}/{passes} (random)",
+            )
         else:
             bar = None
         while remaining > 0:
@@ -93,7 +102,9 @@ def python_overwrite(path, passes, progress=False):
     # rename file to a random name (hides original filename)
     p = os.path.abspath(path)
     dirn = os.path.dirname(p) or "."
-    rnd = "".join(secrets.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(12))
+    rnd = "".join(
+        secrets.choice("abcdefghijklmnopqrstuvwxyz0123456789") for _ in range(12)
+    )
     newpath = os.path.join(dirn, rnd)
     try:
         os.replace(p, newpath)
@@ -152,13 +163,29 @@ def enforce_size_threshold(path, threshold_mb: int, yes_flag: bool):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Écrase puis supprime définitivement un fichier.")
+    parser = argparse.ArgumentParser(
+        description="Écrase puis supprime définitivement un fichier."
+    )
     parser.add_argument("file", help="Chemin du fichier à supprimer")
-    parser.add_argument("--passes", type=int, default=3, help="Nombre de passes 00/FF (défaut : 3)")
-    parser.add_argument("--yes", action="store_true", help="Ne pas demander de confirmation")
-    parser.add_argument("-v", "--verbose", action="count", default=0, help="Increase verbosity (more -v for more detail)")
+    parser.add_argument(
+        "--passes", type=int, default=3, help="Nombre de passes 00/FF (défaut : 3)"
+    )
+    parser.add_argument(
+        "--yes", action="store_true", help="Ne pas demander de confirmation"
+    )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="count",
+        default=0,
+        help="Increase verbosity (more -v for more detail)",
+    )
     parser.add_argument("--log", help="Write logs to FILE")
-    parser.add_argument("--progress", action="store_true", help="Show per-pass progress bar (tqdm required)")
+    parser.add_argument(
+        "--progress",
+        action="store_true",
+        help="Show per-pass progress bar (tqdm required)",
+    )
     parser.add_argument(
         "--safety-threshold",
         type=int,
@@ -181,7 +208,9 @@ def main():
         except OSError:
             print(f"Impossible d'écrire dans le fichier de log : {args.log}")
             sys.exit(1)
-    logging.basicConfig(level=level, handlers=handlers, format="%(levelname)s: %(message)s")
+    logging.basicConfig(
+        level=level, handlers=handlers, format="%(levelname)s: %(message)s"
+    )
 
     if args.passes < 1:
         logging.error("Erreur : --passes doit être >= 1")
@@ -209,7 +238,9 @@ def main():
             sys.exit(0)
 
     try:
-        secure_delete(path, passes=args.passes, confirm=not args.yes, progress=args.progress)
+        secure_delete(
+            path, passes=args.passes, confirm=not args.yes, progress=args.progress
+        )
     except PermissionError:
         logging.error("Erreur : permissions insuffisantes.")
         sys.exit(1)

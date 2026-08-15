@@ -7,9 +7,20 @@ name = "secure-delete"
 version = "0.1.0"
 description = "Cross-platform secure file deletion (educational/admin tool)"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [ { name = "Your Name" } ]
+authors = [{ name = "Your Name" }]
 
 [project.urls]
 Home = "https://example.com/secure-delete"
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
