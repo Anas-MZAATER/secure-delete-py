@@ -169,9 +169,21 @@ MIT — voir le fichier `LICENSE`.
 
 ## 📚 Ressources
 
-- SDelete (Sysinternals) : https://learn.microsoft.com/en-us/sysinternals/downloads/sdelete
+### Outils officiels
+- SDelete (Microsoft Sysinternals) : https://learn.microsoft.com/en-us/sysinternals/downloads/sdelete
+- GNU shred (Coreutils) : https://www.gnu.org/software/coreutils/manual/html_node/shred-invocation.html
+- man shred (Linux) : https://man7.org/linux/man-pages/man1/shred.1.html
 
----
+### Comprendre les limites réelles
+- SSD, TRIM et suppression sécurisée : https://en.wikipedia.org/wiki/Trim_(computing)
+
+### Documentation associée
+- Recuva (logiciel de récupération) : https://www.ccleaner.com/recuva
+- PhotoRec : https://www.cgsecurity.org/wiki/PhotoRec
+- GNU Privacy Guard : https://gnupg.org/
+- LUKS / cryptsetup (Linux) : https://gitlab.com/cryptsetup/cryptsetup
+> Note importante : GnuPG est un outil de chiffrement et de signature numérique, pas un outil de suppression sécurisée de fichiers. Il est multiplateforme, avec une version Windows officielle via Gpg4win, mais il ne remplace pas `shred`, `sdelete`, ni les mécanismes de chiffrement de volume comme BitLocker, FileVault ou LUKS.
+
 
 <p align="center">
   <b>Fait avec ❤️ — utilisez avec précaution et testez sur des données non critiques</b>
