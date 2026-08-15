@@ -15,6 +15,26 @@
 
 ---
 
+## 🛡️ L'illusion de la Corbeille : Pourquoi ce projet ?
+
+> « Je l'ai mis dans la Corbeille et j'ai vidé la Corbeille, donc c'est supprimé à jamais. »
+
+C'est ce que pensent 99 % des utilisateurs. Et c'est totalement faux.
+
+Lorsque vous videz votre Corbeille sous Windows ou macOS, ou que vous utilisez un simple `rm` sous Linux, votre système d'exploitation ne détruit pas les données. Il se contente de retirer le "pointeur" du fichier et de marquer cet espace disque comme "disponible".
+
+Tant que de nouvelles données ne sont pas écrites par-dessus, l'intégralité de vos documents personnels, mots de passe stockés ou photos privées reste présente sur le disque et peut être récupérée en quelques secondes avec n'importe quel logiciel de récupération gratuit.
+
+C'est là qu'intervient SecureDelete : un outil ultra-rapide et sécurisé qui ne se contente pas d'effacer, mais écrase physiquement les données avec des données aléatoires ou des zéros (méthode de réécriture multiple de niveau militaire) avant de détruire définitivement l'accès au fichier.
+
+**Points clés :**
+
+- 🚫 **Anti-Récupération** : Rend la restauration par des logiciels comme Recuva ou PhotoRec impossible.
+- 🔗 **Intégration Native** : Utilise automatiquement les meilleurs outils système s'ils sont présents (`sdelete` sur Windows, `shred` sur Linux) et propose un algorithme de rechange Python hautement sécurisé si aucun n'est disponible.
+- 🧠 **Sécurité Intelligente** : Refuse d'effacer les dossiers complets ou les liens symboliques par accident, et avertit en cas de fichier trop volumineux.
+
+---
+
 ## 🚀 Présentation
 
 `SecureDelete` est un utilitaire pédagogique, léger et portable pour démontrer des techniques d'effacement sécurisé de fichiers.
