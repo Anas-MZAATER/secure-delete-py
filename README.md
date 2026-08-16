@@ -1,4 +1,4 @@
-🔒 SecureDelete
+# 🔒 SecureDelete
 
 <p align="center">
   <strong>Effacement sécurisé de fichiers — script Python cross-plateforme</strong><br>
@@ -7,7 +7,8 @@
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)]()
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)]()
+[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)]()
 [![License](https://img.shields.io/badge/License-MIT-2ea44f?style=flat-square&logo=open-source-initiative&logoColor=white)](LICENSE)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6e7781?style=flat-square&logo=windows-terminal&logoColor=white)]()
 
@@ -79,7 +80,7 @@ Principales fonctionnalités :
 
 ### Prérequis
 
-- Python 3.8+
+- Python 3.10+
 - (Optionnel) `sdelete` sur Windows ou `shred` sur Linux si vous voulez utiliser le backend natif
 - (Optionnel) `tqdm` pour afficher la barre de progression
 
@@ -126,6 +127,37 @@ Options principales :
 - Refuse d'opérer sur des liens symboliques (`ValueError`) et sur des répertoires.
 - Gère les erreurs communes (permissions, fichier introuvable) et renvoie des codes d'erreur explicites.
 
+Le programme suit globalement cette logique :
+
+```text
+                    Fichier demandé
+                           │
+                           ▼
+                  Vérification du chemin
+                           │
+              ┌────────────┴────────────┐
+              │                         │
+         Répertoire ?             Lien symbolique ?
+              │                         │
+             NON                       NON
+              │                         │
+              └────────────┬────────────┘
+                           ▼
+                 Vérification sécurité
+                           │
+                           ▼
+                 Backend natif disponible ?
+                    │                 │
+                   OUI               NON
+                    │                 │
+                    ▼                 ▼
+             sdelete / shred    Fallback Python
+                    │                 │
+                    └────────┬────────┘
+                             ▼
+                         Suppression
+```
+
 ---
 
 ## ⚠️ Limitations & Sécurité
@@ -138,26 +170,78 @@ Options principales :
 
 ## ✅ Tests & qualité
 
-Les tests unitaires couvrent le fallback Python, le comportement sur répertoires/symlinks et la vérification du seuil de sécurité.
+Le projet utilise plusieurs outils pour maintenir la qualité du code.
 
-Exécuter les tests :
+### Tests unitaires
 
 ```bash
 pytest -q
 ```
 
-Vérifier le style :
+Les tests couvrent notamment :
+
+- le fallback Python ;
+- l'écrasement des fichiers ;
+- les répertoires ;
+- les liens symboliques ;
+- le seuil de sécurité ;
+- les comportements d'erreur.
+
+### Black
+
+Vérification du formatage :
+
+```bash
+black --check .
+```
+
+### Ruff
+
+Analyse statique :
+
+```bash
+ruff check .
+```
+
+### Exécution complète
 
 ```bash
 black --check .
 ruff check .
+pytest -q
 ```
+
+---
+
+## 🤖 CI
+
+Le projet utilise GitHub Actions pour vérifier automatiquement chaque modification.
+
+La CI teste actuellement :
+
+```text
+Python 3.10
+Python 3.11
+```
+
+Pour chaque version, elle :
+
+1. récupère le dépôt ;
+2. installe Python ;
+3. installe les dépendances de développement ;
+4. vérifie le formatage avec Black ;
+5. analyse le code avec Ruff ;
+6. exécute les tests avec Pytest.
+
+Le pipeline doit réussir avant de considérer une modification comme validée.
 
 ---
 
 ## 🤝 Contribuer
 
 Voir `CONTRIBUTING.md` pour les instructions complètes. En bref : fork → branch → PR avec tests et checks.
+
+>Pour les changements importants, ajoutez ou modifiez les tests correspondants.
 
 ---
 
