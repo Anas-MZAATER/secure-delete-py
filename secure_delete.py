@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Securely overwrite and delete a file (cross-platform fallback).
 
 Usage examples:
@@ -7,19 +6,18 @@ Usage examples:
 """
 
 import argparse
+import logging
 import os
 import platform
 import secrets
-
-try:
-    from tqdm import tqdm
-except Exception:
-    tqdm = None
 import shutil
 import stat
 import subprocess
 import sys
-import logging
+
+import tqdm
+
+logger = logging.getLogger(__name__)
 
 CHUNK = 64 * 1024
 
@@ -143,7 +141,7 @@ def secure_delete(path, passes=3, confirm=True, progress=False):
     # macOS / fallback
     # warn about SSD/APFS and modern FS like APFS where overwriting may not remove copies
     if system == "Darwin":
-        logging.warning(
+        logger.warning(
             "AVERTISSEMENT : Sur macOS (APFS/SSD) l'écrasement multiple ne garantit pas l'effacement physique."
         )
 
@@ -213,28 +211,28 @@ def main():
     )
 
     if args.passes < 1:
-        logging.error("Erreur : --passes doit être >= 1")
+        logger.error("Erreur : --passes doit être >= 1")
         sys.exit(1)
 
     path = os.path.abspath(args.file)
 
     if not os.path.isfile(path):
-        logging.error(f"Erreur : fichier introuvable : {path}")
+        logger.error("Erreur : fichier introuvable : %s", path)
         sys.exit(1)
 
     # safety threshold enforcement: require --yes for large files
     try:
         enforce_size_threshold(path, args.safety_threshold, args.yes)
     except ValueError as e:
-        logging.error(str(e))
+        logger.error(str(e))
         sys.exit(2)
 
     if not args.yes:
-        logging.warning("ATTENTION : cette opération est destructive.")
-        logging.info(f"Fichier : {path}")
+        logger.warning("ATTENTION : cette opération est destructive.")
+        logger.info("Fichier : %s", path)
         confirmation = input("Tapez DELETE pour continuer : ")
         if confirmation != "DELETE":
-            logging.info("Opération annulée.")
+            logger.info("Opération annulée.")
             sys.exit(0)
 
     try:
@@ -242,19 +240,19 @@ def main():
             path, passes=args.passes, confirm=not args.yes, progress=args.progress
         )
     except PermissionError:
-        logging.error("Erreur : permissions insuffisantes.")
+        logger.error("Erreur : permissions insuffisantes.")
         sys.exit(1)
     except FileNotFoundError:
-        logging.error(f"Erreur : fichier introuvable : {path}")
+        logger.error("Erreur : fichier introuvable : %s", path)
         sys.exit(1)
     except ValueError as e:
-        logging.error(f"Erreur : {e}")
+        logger.error("Erreur : %s", e)
         sys.exit(1)
     except OSError as e:
-        logging.error(f"Erreur système : {e}")
+        logger.error("Erreur système : %s", e)
         sys.exit(1)
 
-    logging.info("Fichier supprimé.")
+    logger.info("Fichier supprimé.")
 
 
 if __name__ == "__main__":

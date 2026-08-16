@@ -1,5 +1,5 @@
-import sys
 import pathlib
+import sys
 
 import pytest
 
@@ -9,8 +9,7 @@ repo_root = str(pathlib.Path(__file__).resolve().parents[1])
 if repo_root not in sys.path:
     sys.path.insert(0, repo_root)
 
-from secure_delete import python_overwrite, secure_delete
-from secure_delete import enforce_size_threshold
+from secure_delete import enforce_size_threshold, python_overwrite, secure_delete
 
 
 def test_python_overwrite_deletes_file(tmp_path):
