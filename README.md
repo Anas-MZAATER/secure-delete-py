@@ -100,6 +100,69 @@ pip install -r requirements-dev.txt
 
 ---
 
+## ▶️ Scripts de lancement
+
+SecureDelete fournit des scripts de lancement adaptés à chaque plateforme afin de simplifier son utilisation.
+
+### 🪟 Windows
+
+Deux scripts sont disponibles :
+
+```text
+run.bat
+run.ps1
+```
+
+Lancement avec CMD :
+
+```cmd
+run.bat
+```
+
+Ou avec PowerShell :
+
+```powershell
+.\run.ps1
+```
+
+Les scripts utilisent l'environnement virtuel du projet lorsqu'il existe et évitent de réinstaller inutilement les dépendances à chaque lancement.
+
+### 🐧 Linux
+
+Le script :
+
+```text
+run.sh
+```
+
+peut être lancé avec :
+
+```bash
+./run.sh
+```
+
+Si nécessaire, rendez-le exécutable :
+
+```bash
+chmod +x run.sh
+```
+
+### 🍎 macOS
+
+Le même script Unix peut être utilisé :
+
+```text
+run.sh
+```
+
+Lancement :
+
+```bash
+./run.sh
+```
+
+---
+
 ## 🛠 Usage (CLI)
 
 ```bash
